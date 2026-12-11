@@ -1,0 +1,317 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1156
+load:0x40078000,len:11456
+ho 0 tail 12 room 4
+load:0x40080400,len:2972
+entry 0x400805dc
+
+========================================
+TK2 TIOT - KELOMPOK 4
+Monitoring Suhu dan Kelembapan Ruangan
+ESP32 + DHT22 + Relay + Flask API
+========================================
+[WiFi] Menghubungkan ke Wokwi-GUEST
+..............
+[WiFi] Terhubung. IP: 10.10.0.2
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":48,"temperature":25.0,"timestamp":"2026-12-11T15:16:26.403+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Pengiriman gagal: connection refused
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":49,"temperature":25.0,"timestamp":"2026-12-11T15:17:06.435+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":50,"temperature":25.0,"timestamp":"2026-12-11T15:17:17.187+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":51,"temperature":25.0,"timestamp":"2026-12-11T15:17:29.064+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":52,"temperature":25.0,"timestamp":"2026-12-11T15:17:38.405+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":53,"temperature":25.0,"timestamp":"2026-12-11T15:17:49.159+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":54,"temperature":25.0,"timestamp":"2026-12-11T15:17:59.382+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":55,"temperature":25.0,"timestamp":"2026-12-11T15:18:09.922+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":56,"temperature":25.0,"timestamp":"2026-12-11T15:18:20.483+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":57,"temperature":25.0,"timestamp":"2026-12-11T15:18:30.813+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":58,"temperature":25.0,"timestamp":"2026-12-11T15:18:41.704+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":59,"temperature":25.0,"timestamp":"2026-12-11T15:18:52.910+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":60,"temperature":25.0,"timestamp":"2026-12-11T15:19:03.572+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":61,"temperature":25.0,"timestamp":"2026-12-11T15:19:14.333+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":62,"temperature":25.0,"timestamp":"2026-12-11T15:19:25.905+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":63,"temperature":25.0,"timestamp":"2026-12-11T15:19:35.798+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":64,"temperature":25.0,"timestamp":"2026-12-11T15:19:47.412+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":65,"temperature":25.0,"timestamp":"2026-12-11T15:19:57.650+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":66,"temperature":25.0,"timestamp":"2026-12-11T15:20:08.592+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":67,"temperature":25.0,"timestamp":"2026-12-11T15:20:19.462+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":68,"temperature":25.0,"timestamp":"2026-12-11T15:20:30.125+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":69,"temperature":25.0,"timestamp":"2026-12-11T15:20:40.466+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":70,"temperature":25.0,"timestamp":"2026-12-11T15:20:50.955+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":71,"temperature":25.0,"timestamp":"2026-12-11T15:21:01.464+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":72,"temperature":25.0,"timestamp":"2026-12-11T15:21:12.302+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":73,"temperature":25.0,"timestamp":"2026-12-11T15:21:22.254+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":74,"temperature":25.0,"timestamp":"2026-12-11T15:21:32.952+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":75,"temperature":25.0,"timestamp":"2026-12-11T15:21:43.339+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.
+----------------------------------------
+Suhu       : 25.0 °C
+Kelembapan : 70.0 %RH
+Kipas      : OFF
+[HTTP] POST https://cigarettes-priority-membrane-playback.trycloudflare.com/api/telemetry
+[HTTP] JSON: {"temperature":25.0,"humidity":70.0,"fan_status":"OFF"}
+[HTTP] Status: 201
+[HTTP] Respons: {"data":{"fan_status":"OFF","humidity":70.0,"id":76,"temperature":25.0,"timestamp":"2026-12-11T15:21:54.199+08:00"},"status":"success"}
+
+[HTTP] Telemetry berhasil diterima backend.

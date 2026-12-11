@@ -1,0 +1,6 @@
+PASS: inisialisasi dan database kosong
+PASS: penyimpanan 7 data dummy dan data terbaru
+PASS: statistik
+{'count': 7, 'temperature': {'min': 25.0, 'max': 32.0, 'avg': 28.571428571428573}, 'humidity': {'min': 60.0, 'max': 65.0, 'avg': 61.857142857142854}}
+PASS: pembacaan riwayat dari koneksi baru
+Catatan: pengujian langsung modul SQLite, bukan HTTP atau Wokwi.

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121212">
+  <title>RoomSense — Monitoring Ruangan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="script.js?v=2" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <a class="brand" href="#overview" aria-label="IoT Room Monitor, beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M14 14.76V5a3 3 0 0 0-6 0v9.76a5 5 0 1 0 6 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M11 12V5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Room<span>Sense</span></span>
+      </a>
+
+      <div class="nav-caption">MENU</div>
+      <nav class="navigation">
+        <a class="nav-link active" href="#overview">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="3" width="7" height="5" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="12" width="7" height="9" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="15" width="7" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span>Ringkasan</span>
+        </a>
+        <a class="nav-link" href="#charts">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5m0 14h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m7 15 4-4 3 2 5-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Grafik Sensor</span>
+        </a>
+        <a class="nav-link" href="#history">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4h11a2 2 0 0 1 2 2v14H8a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 8h16M9 12h8m-8 4h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span>Riwayat Data</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="footer-dot" aria-hidden="true"></span>
+        <div>
+          <strong>IoT Monitoring</strong>
+          <span>Sensor DHT22 · ESP32</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">MONITORING RUANGAN</div>
+          <h1>Ringkasan Sistem</h1>
+        </div>
+        <div class="connection-pill" id="connection-pill" data-state="loading" role="status" aria-live="polite">
+          <span class="connection-dot" aria-hidden="true"></span>
+          <span id="connection-label">Menghubungkan...</span>
+        </div>
+      </header>
+
+      <section class="welcome-row" aria-label="Informasi pemantauan">
+        <div>
+          <h2>Pemantauan kondisi ruangan</h2>
+          <p>Data sensor suhu dan kelembapan dari perangkat ESP32.</p>
+        </div>
+        <div class="last-updated">
+          <span class="updated-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span><small>Data diterima terakhir</small><strong id="last-updated">Belum ada data</strong></span>
+        </div>
+      </section>
+
+      <div class="error-banner" id="error-banner" role="alert" hidden>
+        <span class="error-icon" aria-hidden="true">!</span>
+        <span id="error-message"></span>
+      </div>
+
+      <section class="metrics-grid" aria-label="Data terbaru">
+        <article class="metric-card temperature-card">
+          <div class="metric-top">
+            <span class="metric-label">Suhu Ruangan</span>
+            <span class="metric-icon temperature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M14 14.76V5a3 3 0 0 0-6 0v9.76a5 5 0 1 0 6 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11 12V5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+          </div>
+          <div class="metric-value"><span id="latest-temperature">--</span><small>°C</small></div>
+          <div class="metric-note">Pembacaan sensor terbaru</div>
+        </article>
+
+        <article class="metric-card humidity-card">
+          <div class="metric-top">
+            <span class="metric-label">Kelembapan</span>
+            <span class="metric-icon humidity-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5S5.5 11 5.5 15.5a6.5 6.5 0 0 0 13 0C18.5 11 12 3.5 12 3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 16.5a3 3 0 0 0 3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+          </div>
+          <div class="metric-value"><span id="latest-humidity">--</span><small>%</small></div>
+          <div class="metric-note">Pembacaan sensor terbaru</div>
+        </article>
+
+        <article class="metric-card fan-card">
+          <div class="metric-top">
+            <span class="metric-label">Status Kipas</span>
+            <span class="metric-icon fan-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.7"/><path d="M12 10c-1-2.5-.7-6 1.1-6.5 1.3-.4 2.5.8 2.2 2.2-.3 1.5-1.6 3.1-3.3 4.3Zm1.7 2c2.5-1 6-.7 6.5 1.1.4 1.3-.8 2.5-2.2 2.2-1.5-.3-3.1-1.6-4.3-3.3Zm-3.4 0c-2.5 1-6 .7-6.5-1.1-.4-1.3.8-2.5 2.2-2.2 1.5.3 3.1 1.6 4.3 3.3Zm1.7 2c1 2.5.7 6-1.1 6.5-1.3.4-2.5-.8-2.2-2.2.3-1.5 1.6-3.1 3.3-4.3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <div class="metric-value"><span class="fan-status" id="latest-fan">--</span></div>
+          <div class="metric-note">Status yang dilaporkan backend</div>
+        </article>
+
+        <article class="metric-card sample-card">
+          <div class="metric-top">
+            <span class="metric-label">Data Riwayat</span>
+            <span class="metric-icon samples-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m7 15 4-4 3 2 5-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <div class="metric-value"><span id="history-count">--</span><small>rekaman</small></div>
+          <div class="metric-note">Rekaman pada riwayat yang dimuat</div>
+        </article>
+      </section>
+
+      <section class="section-block" aria-labelledby="statistics-title">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">RINGKASAN SENSOR</div>
+            <h2 id="statistics-title">Statistik Pengukuran</h2>
+          </div>
+          <span class="range-note">Berdasarkan riwayat yang dimuat</span>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-mark min-mark" aria-hidden="true"></span>
+            <div><span class="stat-label">Suhu Minimum</span><strong><span id="min-temperature">--</span><small>°C</small></strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-mark max-mark" aria-hidden="true"></span>
+            <div><span class="stat-label">Suhu Maksimum</span><strong><span id="max-temperature">--</span><small>°C</small></strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-mark avg-mark" aria-hidden="true"></span>
+            <div><span class="stat-label">Suhu Rata-rata</span><strong><span id="average-temperature">--</span><small>°C</small></strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-mark humidity-mark" aria-hidden="true"></span>
+            <div><span class="stat-label">Rata-rata Kelembapan</span><strong><span id="average-humidity">--</span><small>%</small></strong></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" id="charts" aria-labelledby="charts-title">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">TREN BERKALA</div>
+            <h2 id="charts-title">Grafik Monitoring</h2>
+          </div>
+          <span class="chart-live" id="monitoring-live" data-state="loading">
+            <span aria-hidden="true"></span>
+            <span>Pembaruan otomatis</span>
+          </span>
+        </div>
+        <div class="monitoring-layout">
+          <div class="charts-grid">
+            <article class="chart-card">
+              <div class="chart-title">
+                <div><span class="chart-dot temp-dot"></span><h3>Perubahan Suhu</h3></div>
+                <span>°C</span>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="temperature-chart" aria-label="Grafik perubahan suhu berdasarkan waktu"></canvas>
+                <div class="chart-empty-message" id="temperature-chart-empty">Belum ada riwayat sensor.</div>
+              </div>
+            </article>
+            <article class="chart-card">
+              <div class="chart-title">
+                <div><span class="chart-dot humid-dot"></span><h3>Perubahan Kelembapan</h3></div>
+                <span>%</span>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="humidity-chart" aria-label="Grafik perubahan kelembapan berdasarkan waktu"></canvas>
+                <div class="chart-empty-message" id="humidity-chart-empty">Belum ada riwayat sensor.</div>
+              </div>
+            </article>
+          </div>
+          <aside class="system-panel" aria-labelledby="system-title">
+            <div class="system-panel-heading">
+              <div class="eyebrow">STATUS LAYANAN</div>
+              <h2 id="system-title">Informasi Sistem</h2>
+            </div>
+            <div class="system-grid">
+              <article class="system-card">
+                <span class="system-label">Koneksi backend</span>
+                <strong class="system-value" id="backend-status" data-state="loading">Memeriksa koneksi...</strong>
+              </article>
+              <article class="system-card">
+                <span class="system-label">Penerimaan data sensor</span>
+                <strong class="system-value" id="sensor-status" data-state="loading">Menunggu data...</strong>
+              </article>
+              <article class="system-card">
+                <span class="system-label">Waktu data diterima terakhir</span>
+                <strong class="system-value" id="sensor-updated">Belum ada data</strong>
+              </article>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section-block history-section" id="history" aria-labelledby="history-title">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">LOG SENSOR</div>
+            <h2 id="history-title">Riwayat Pengukuran</h2>
+          </div>
+          <span class="range-note">Terbaru ditampilkan lebih dahulu</span>
+        </div>
+        <div class="table-card">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">No.</th>
+                  <th scope="col">Waktu Diterima</th>
+                  <th scope="col">Suhu</th>
+                  <th scope="col">Kelembapan</th>
+                  <th scope="col">Status Kipas</th>
+                </tr>
+              </thead>
+              <tbody id="history-body">
+                <tr><td class="empty-row" colspan="5">Menunggu data dari backend...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="page-summary">Belum ada data</span>
+            <div class="pagination" aria-label="Navigasi halaman riwayat">
+              <button type="button" id="previous-page" aria-label="Halaman sebelumnya" disabled>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <span id="page-number">1 / 1</span>
+              <button type="button" id="next-page" aria-label="Halaman berikutnya" disabled>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>RoomSense <span class="footer-separator">·</span> Dashboard Monitoring IoT</span>
+        <span>ESP32 <span class="footer-separator">/</span> DHT22</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
